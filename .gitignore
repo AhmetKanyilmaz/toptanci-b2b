@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local runtime data & uploads (unignored so demo catalog & images are included in repo)
+# /data/
+# /public/uploads/*
+!/public/uploads/.gitkeep

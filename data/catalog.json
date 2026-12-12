@@ -1,0 +1,217 @@
+{
+  "products": [
+    {
+      "name": "Clear Man Kepeğe Karşı Etkili Erkek Şampuanı",
+      "price": 3000,
+      "category": "Kişisel Bakım",
+      "subCategory": "Saç Bakımı",
+      "boxCount": 24,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/95a3035d-01ca-4044-3888-6111fdb3ff00/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797093613503-5okyphh2"
+    },
+    {
+      "name": "Bingo Akıllı Kapsül Pro Max Bulaşık Makinesi Tableti 40'lı",
+      "price": 1285,
+      "category": "Temizlik",
+      "subCategory": "Bulaşık Yıkama",
+      "boxCount": 5,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/ba759696-a4a1-4e7f-aa4c-758590d51100/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797093771460-h1q5rbps"
+    },
+    {
+      "name": "Fairy Sıvı Bulaşık Deterjanı 650 Ml Limon ",
+      "price": 1750,
+      "category": "Temizlik",
+      "subCategory": "Bulaşık Yıkama",
+      "boxCount": 20,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/e8e28a99-fe15-4979-1388-aebc33ab8000/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797093824688-xmsweauh"
+    },
+    {
+      "name": "Tadelle Fındıklı Sütlü Çikolata 30 Gr 20'li Paket",
+      "price": 535,
+      "category": "Gıda",
+      "subCategory": "Atıştırmalık",
+      "boxCount": 17,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/5f814cc4-6086-4af9-e959-c60d48bc3500/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797093882251-8y14ccao"
+    },
+    {
+      "name": "Kurukahveci Mehmet Efendi Türk Kahvesi 100 gr",
+      "price": 999.98,
+      "category": "Gıda",
+      "subCategory": "İçecekler",
+      "boxCount": 12,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/1c6a8542-9cc6-4b89-ecbb-fd92a709c300/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797093933311-3my16kzg"
+    },
+    {
+      "name": "Asperox Sarı Güç 1000 ML",
+      "price": 1000,
+      "category": "Temizlik",
+      "subCategory": "Ev Temizliği",
+      "boxCount": 12,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/6906ef16-0197-4dee-26d8-f460d013d600/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797094016913-i4ao3a7t"
+    },
+    {
+      "name": "Nescafe Express Original 250 ML",
+      "price": 1300,
+      "category": "Gıda",
+      "subCategory": "Atıştırmalık",
+      "boxCount": 24,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/0c0de0fc-bc37-4ba0-4e1f-ffe9eb8ff900/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797094085621-iyfu006m"
+    },
+    {
+      "name": "Çaykur Tiryaki Çay 1000 GR",
+      "price": 4000,
+      "category": "Gıda",
+      "subCategory": "İçecekler",
+      "boxCount": 12,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/bee7ce53-60ac-429b-752e-7aeac8a18700/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797094142096-yc207qoc"
+    },
+    {
+      "name": "Gilette Permatik 96'lı",
+      "price": 1475,
+      "category": "Kişisel Bakım",
+      "subCategory": "Duş & Banyo",
+      "boxCount": 96,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/7dca0245-cda6-4a6e-2fe7-2bed410e6f00/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797094218874-akn8pbge"
+    },
+    {
+      "name": "Papia Platinum 36'lı",
+      "price": 1180,
+      "category": "Temizlik",
+      "subCategory": "Kağıt Ürünler",
+      "boxCount": 3,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/f0ab6854-4935-4a8c-9488-2a117e612900/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797094319322-nlj4t3aq"
+    },
+    {
+      "name": "Red Bull Enerji İçeceği 250 Ml",
+      "price": 1199,
+      "category": "Gıda",
+      "subCategory": "İçecekler",
+      "boxCount": 24,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/33da4350-15e5-4c60-c47b-8dca0b7c1300/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": true,
+      "id": "product-1797094680621-wnz6t1gk"
+    },
+    {
+      "name": "Jagler Classıc Erkek Deodorant 150 Ml",
+      "price": 1650,
+      "category": "Kişisel Bakım",
+      "subCategory": "Deodorant",
+      "boxCount": 20,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/ccbc217f-d4e9-4bdf-1800-8f2f176e9100/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": false,
+      "id": "product-1797095248441-5lvgkgv3"
+    },
+    {
+      "name": "Haribo Yumuşak Şekerleme 70 Gr Mix Fizz",
+      "price": 720,
+      "category": "Gıda",
+      "subCategory": "Atıştırmalık",
+      "boxCount": 24,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/f8ff7337-1a21-415f-85b8-4869ed812d00/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": true,
+      "id": "product-1797095694641-4rjp577o"
+    },
+    {
+      "name": "Kahve Dünyası Gofrik Antep Fıstıklı Sütlü Çikolata Kaplamalı Gofret 33 G",
+      "price": 696,
+      "category": "Gıda",
+      "subCategory": "Atıştırmalık",
+      "boxCount": 24,
+      "imageUrl": "https://imagedelivery.net/Dp1lIf5jOJmvQ9N2YPEaog/c5634c61-2192-4eae-0e5c-52ca58009600/width550",
+      "icon": "",
+      "discount": 0,
+      "campaign": true,
+      "id": "product-1797096495520-ix2wzwie"
+    }
+  ],
+  "hero": {
+    "badge": "İŞLETMELERE ÖZEL",
+    "title": "Toptan alışverişin",
+    "highlightedText": "yeni ve kolay yolu",
+    "description": "Gıda, temizlik, kozmetik ve kişisel bakım ürünlerinde koli bazlı avantajlı fiyatlar.",
+    "buttonText": "Kampanyaları İncele",
+    "featuredProductId": ""
+  },
+  "heroSlides": [
+    {
+      "badge": "İŞLETMELERE ÖZEL",
+      "title": "Toptan alışverişin",
+      "highlightedText": "yeni ve kolay yolu",
+      "description": "Gıda, temizlik, kozmetik ve kişisel bakım ürünlerinde koli bazlı avantajlı fiyatlar.",
+      "buttonText": "Kampanyaları İncele",
+      "featuredProductId": "",
+      "id": "slide-1",
+      "imageOnly": true,
+      "bannerImage": "/uploads/img-1797094707593-omutuw.png",
+      "bannerPositionX": 50,
+      "bannerPositionY": 50,
+      "bannerZoom": 1
+    }
+  ],
+  "sideProductIds": [
+    "product-1797094680621-wnz6t1gk",
+    "product-1797094085621-iyfu006m"
+  ],
+  "sideBanners": [
+    {
+      "id": "product-1797095150152-qmlcqvzv",
+      "imageUrl": "/uploads/img-1797095150143-x67a8s.png"
+    }
+  ],
+  "starProductIds": [
+    "product-1797093613503-5okyphh2",
+    "product-1797093882251-8y14ccao",
+    "product-1797094218874-akn8pbge",
+    "product-1797096495520-ix2wzwie",
+    "product-1797094142096-yc207qoc"
+  ],
+  "settings": {
+    "whatsappNumber": "905555555555",
+    "storeName": "Toptancım"
+  }
+}

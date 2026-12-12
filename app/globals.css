@@ -5,22 +5,77 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #0f172a;
+  background: white;
+  outline: none;
+  font-size: 0.875rem;
+}
+
+.input:focus {
+  border-color: #f5b800;
+  box-shadow: 0 0 0 3px rgb(245 184 0 / 12%);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+main[data-tab="hero"] > section:last-of-type:not(.hero-manager) {
+  display: none;
+}
+
+img[alt="Kampanya afişi"],
+.hero-manager img[alt="Afiş önizleme"] {
+  object-fit: cover !important;
+  background: #17213a;
+}
+
+img[alt="Kampanya afişi"] {
+  object-position: var(--banner-x, 50%) var(--banner-y, 50%) !important;
+  transform: scale(var(--banner-zoom, 1));
+  transform-origin: var(--banner-x, 50%) var(--banner-y, 50%);
+}
+
+.hero-manager .aspect-\[16\/5\] {
+  aspect-ratio: 7 / 3;
+}
+
+.hero-manager div:has(> img[alt="Afiş önizleme"]) {
+  display: none;
+}
+
+img[alt="Yan vitrin afişi"] ~ button {
+  background: #f5b800 !important;
+  color: #17213a !important;
 }

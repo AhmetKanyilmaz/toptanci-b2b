@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Toptancım — B2B Toptan E-Ticaret Platformu
 
-## Getting Started
+İşletmeler için koli ve birim bazlı fiyatlandırma, dinamik vitrin yönetimi, yerel dosya yükleme ve WhatsApp üzerinden hızlı sipariş akışı sunan **Next.js 16 (App Router)** tabanlı B2B toptan alışveriş uygulaması.
 
-First, run the development server:
+## Demo / Admin Paneli Giriş Bilgileri
+
+Uygulamayı incelemek veya yönetim panelini test etmek için `/giris` sayfasından aşağıdaki demo hesaplarıyla giriş yapabilirsiniz:
+
+| Rol | Giriş Sayfası | Kullanıcı Adı | Şifre | Erişim |
+| --- | --- | --- | --- | --- |
+| **Yönetici (Admin)** | `/giris` → `/admin` | `admin` | `admin123` | Ürün, vitrin, afiş, kampanya ve mağaza ayarları yönetimi |
+| **Müşteri (Demo)** | `/giris` | `musteri` | `musteri123` | Standart müşteri oturumu |
+
+## Özellikler
+
+- **Vitrin & Katalog (`/`)**
+  - Ana kategori ve alt kategori filtrelemeli canlı arama (`SearchBox`) ve mega menü (`CategoryMenuModal`)
+  - Otomatik dönen **Ana Vitrin Slider**, **Yan Afiş Slider**, **Yan Ürün Vitrini** ve **Bugünün Yıldız Ürünleri**
+  - Koli fiyatı ve indirim oranı üzerinden otomatik **birim (adet) fiyat** hesaplama
+- **Sepet & WhatsApp Sipariş (`/sepet`)**
+  - `localStorage` kalıcılığına sahip Zustand sepet yönetimi
+  - Firma adı, iletişim telefonu ve sipariş notu alanlarıyla formatlanmış **WhatsApp sipariş özeti**
+  - Admin panelinden dinamik olarak güncellenebilen mağaza adı ve WhatsApp numarası
+- **Rol Tabanlı Kimlik Doğrulama (`/giris` & `/admin`)**
+  - `admin` ve `customer` rolleriyle HMAC imzalı HTTP-only çerez tabanlı oturum yönetimi
+  - Yönetim paneli bağlantısı yalnızca `admin` rolüyle giriş yapıldığında vitrinde görünür; müşteri hesapları `/admin` rotasına ve yazma API'lerine erişemez
+  - Varsayılan hesaplar: Yönetici (`admin` / `admin123`), Müşteri (`musteri` / `musteri123`)
+- **Yönetim Paneli (`/admin`)**
+  - Ürün ekleme, silme ve satır içi koli fiyatı / adet / indirim / kampanya güncelleme
+  - Afişler için sürükle-bırak odak noktası ve yakınlaştırma (`BannerCropEditor`)
+  - Sunucu tarafı görsel yükleme (`POST /api/upload` → `public/uploads/`)
+- **Sıfır Kurulumlu Yerel Backend**
+  - Harici veritabanı veya bulut hesabı gerektirmez. Katalog verileri `data/catalog.json` üzerinde, yüklenen görseller `public/uploads/` klasöründe saklanır.
+
+## Teknoloji Yığını
+
+- **Framework:** Next.js 16 (App Router, Route Handlers)
+- **Arayüz:** React 19, Tailwind CSS v4, TypeScript
+- **Durum Yönetimi:** Zustand (`useCatalogStore`, `useCartStore`)
+
+## Kurulum ve Çalıştırma
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Opsiyonel Ortam Değişkenleri (`.env.local`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+ADMIN_PASSWORD=admin123
+ADMIN_SESSION_SECRET=gizli-anahtar
+NEXT_PUBLIC_WHATSAPP_NUMBER=905555555555
+```
 
-## Learn More
+## Komutlar
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Geliştirme sunucusunu başlatır
+- `npm run build` — Üretim derlemesini oluşturur
+- `npm run lint` — ESLint kontrollerini çalıştırır
