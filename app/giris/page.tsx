@@ -4,6 +4,7 @@ import { FormEvent, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import BrandLogo from '../components/BrandLogo';
+import { IS_STATIC_DEMO, loginDemoSession } from '../lib/demoClient';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,6 +17,17 @@ export default function LoginPage() {
     e.preventDefault();
     setSubmitting(true);
     setError('');
+    if (IS_STATIC_DEMO) {
+      const demoUser = loginDemoSession(username, password);
+      if (!demoUser) {
+        setError('Kullanıcı adı veya şifre hatalı.');
+        setSubmitting(false);
+        return;
+      }
+      router.push(demoUser.role === 'admin' ? '/admin' : '/');
+      router.refresh();
+      return;
+    }
     try {
       const res = await fetch('/api/auth', {
         method: 'POST',

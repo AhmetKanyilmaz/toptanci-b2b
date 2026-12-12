@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import initialCatalog from '../../data/catalog.json';
+import { IS_STATIC_DEMO } from '../lib/demoClient';
 import {
   CATEGORIES,
   CatalogData,
@@ -55,7 +57,15 @@ function extractCatalogPayload(state: CatalogState): CatalogData {
   };
 }
 
+const STATIC_CATALOG_KEY = 'toptancim-static-catalog-v1';
+
 async function persistCatalogToServer(data: CatalogData) {
+  if (IS_STATIC_DEMO) {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STATIC_CATALOG_KEY, JSON.stringify(data));
+    }
+    return;
+  }
   try {
     await fetch('/api/catalog', {
       method: 'PUT',
@@ -88,6 +98,17 @@ export const useCatalogStore = create<CatalogState>((set, get) => {
     loadCatalog: async () => {
       if (get().loading) return;
       set({ loading: true });
+      if (IS_STATIC_DEMO) {
+        try {
+          const raw = typeof window !== 'undefined' ? window.localStorage.getItem(STATIC_CATALOG_KEY) : null;
+          const data = raw ? (JSON.parse(raw) as CatalogData) : (initialCatalog as CatalogData);
+          set({ ...data, loaded: true, loading: false });
+          return;
+        } catch {
+          set({ ...(initialCatalog as CatalogData), loaded: true, loading: false });
+          return;
+        }
+      }
       try {
         const res = await fetch('/api/catalog', { cache: 'no-store' });
         if (res.ok) {

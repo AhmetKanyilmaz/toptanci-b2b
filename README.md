@@ -2,6 +2,12 @@
 
 İşletmeler için koli ve birim bazlı fiyatlandırma, dinamik vitrin yönetimi, yerel dosya yükleme ve WhatsApp üzerinden hızlı sipariş akışı sunan **Next.js 16 (App Router)** tabanlı B2B toptan alışveriş uygulaması.
 
+## Canlı Demo (GitHub Pages)
+
+- **Canlı Demo:** [https://ahmetkanyilmaz.github.io/toptanci-b2b/](https://ahmetkanyilmaz.github.io/toptanci-b2b/)
+
+> Not: GitHub Pages statik barındırma sunduğu için canlı demoda yapılan admin değişiklikleri ve görsel yüklemeleri tarayıcının `localStorage` alanında saklanır. Tam sunucu tarafı kalıcılık için yerel kurulum (`npm run dev`) kullanabilirsiniz.
+
 ## Demo / Admin Paneli Giriş Bilgileri
 
 Uygulamayı incelemek veya yönetim panelini test etmek için `/giris` sayfasından aşağıdaki demo hesaplarıyla giriş yapabilirsiniz:

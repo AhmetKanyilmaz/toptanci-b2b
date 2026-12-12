@@ -7,6 +7,7 @@ import BrandLogo from './components/BrandLogo';
 import CategoryMenuModal from './components/CategoryMenuModal';
 import ProductVisual from './components/ProductVisual';
 import SearchBox from './components/SearchBox';
+import { getDemoSession, IS_STATIC_DEMO, logoutDemoSession, withBasePath } from './lib/demoClient';
 import { useCartStore } from './store/cartStore';
 import { CATEGORIES, Category, discountedPrice, money, Product, useCatalogStore } from './store/catalogStore';
 
@@ -38,6 +39,10 @@ export default function Home() {
   useEffect(() => {
     void loadCatalog();
     void useCartStore.persist.rehydrate();
+    if (IS_STATIC_DEMO) {
+      setSession(getDemoSession());
+      return;
+    }
     void fetch('/api/auth')
       .then((res) => res.json())
       .then((data: { authenticated?: boolean; role?: 'admin' | 'customer' | null; username?: string | null }) =>
@@ -51,6 +56,11 @@ export default function Home() {
   }, [loadCatalog]);
 
   const handleLogout = async () => {
+    if (IS_STATIC_DEMO) {
+      logoutDemoSession();
+      setSession({ authenticated: false, role: null, username: null });
+      return;
+    }
     await fetch('/api/auth', { method: 'DELETE' });
     setSession({ authenticated: false, role: null, username: null });
   };
@@ -257,7 +267,7 @@ export default function Home() {
             className="relative min-h-[350px] overflow-hidden rounded-3xl bg-[#17213a] p-8 text-white sm:p-12 lg:aspect-[7/3] lg:min-h-0"
           >
             {slide?.imageOnly && slide.bannerImage ? (
-              <img key={slide.id} src={slide.bannerImage} alt="Kampanya afişi" className="absolute inset-0 h-full w-full object-cover" />
+              <img key={slide.id} src={withBasePath(slide.bannerImage)} alt="Kampanya afişi" className="absolute inset-0 h-full w-full object-cover" />
             ) : (
               <>
                 {slide && (
@@ -322,7 +332,7 @@ export default function Home() {
           <div className="grid min-h-[350px] gap-3 lg:min-h-0 lg:grid-rows-[1fr_1fr]">
             {sideBanner ? (
               <div className="relative min-h-40 overflow-hidden rounded-2xl border bg-white">
-                <img src={sideBanner.imageUrl} alt="Yan vitrin afişi" className="h-full w-full object-cover" />
+                <img src={withBasePath(sideBanner.imageUrl)} alt="Yan vitrin afişi" className="h-full w-full object-cover" />
                 {sideBanners.length > 1 && (
                   <>
                     <button

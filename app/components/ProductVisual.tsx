@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { withBasePath } from '../lib/demoClient';
 import { Product } from '../store/catalogStore';
 
 export default function ProductVisual({
@@ -12,7 +13,7 @@ export default function ProductVisual({
 }) {
   return product.imageUrl ? (
     <img
-      src={product.imageUrl}
+      src={withBasePath(product.imageUrl)}
       alt={product.name}
       className={`absolute inset-0 h-full w-full object-contain ${compact ? 'p-0.5' : 'p-4'} ${className}`}
     />

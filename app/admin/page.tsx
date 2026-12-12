@@ -5,6 +5,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import BrandLogo from '../components/BrandLogo';
 import {
+  getDemoSession,
+  IS_STATIC_DEMO,
+  loginDemoSession,
+  logoutDemoSession,
+  readFileAsDataUrl,
+  withBasePath,
+} from '../lib/demoClient';
+import {
   CATEGORIES,
   Category,
   discountedPrice,
@@ -34,6 +42,9 @@ async function uploadImageFile(file: File): Promise<string> {
   if (file.size > 5 * 1024 * 1024) {
     throw new Error('Görsel en fazla 5 MB olabilir');
   }
+  if (IS_STATIC_DEMO) {
+    return readFileAsDataUrl(file);
+  }
   const formData = new FormData();
   formData.append('file', file);
   const res = await fetch('/api/upload', { method: 'POST', body: formData });
@@ -52,7 +63,7 @@ function ProductImage({ product, size = 'small' }: { product: Product; size?: 's
       }`}
     >
       {product.imageUrl ? (
-        <Image src={product.imageUrl} alt={product.name} fill unoptimized className="object-contain p-1" />
+        <Image src={withBasePath(product.imageUrl)} alt={product.name} fill unoptimized className="object-contain p-1" />
       ) : (
         'Görsel yok'
       )}
@@ -218,7 +229,7 @@ function BannerCropEditor({
         className="relative mt-4 aspect-[7/3] touch-none cursor-crosshair overflow-hidden rounded-xl bg-[#17213a]"
       >
         <Image
-          src={slide.bannerImage}
+          src={withBasePath(slide.bannerImage)}
           alt="Sürüklenebilir afiş önizleme"
           fill
           unoptimized
@@ -555,7 +566,7 @@ function HeroManager({ products, notify }: { products: Product[]; notify: (messa
           </div>
           {bannerSlide.bannerImage && (
             <div className="relative mt-4 aspect-[16/5] overflow-hidden rounded-xl bg-slate-200">
-              <Image src={bannerSlide.bannerImage} alt="Afiş önizleme" fill unoptimized className="object-cover" />
+              <Image src={withBasePath(bannerSlide.bannerImage)} alt="Afiş önizleme" fill unoptimized className="object-cover" />
             </div>
           )}
         </div>
@@ -679,6 +690,16 @@ function AdminLoginCard({ onAuthenticated }: { onAuthenticated: (role: 'admin' |
     e.preventDefault();
     setSubmitting(true);
     setError('');
+    if (IS_STATIC_DEMO) {
+      const demoUser = loginDemoSession(username, password);
+      if (!demoUser) {
+        setError('Kullanıcı adı veya şifre hatalı');
+        setSubmitting(false);
+        return;
+      }
+      onAuthenticated(demoUser.role ?? 'customer');
+      return;
+    }
     try {
       const res = await fetch('/api/auth', {
         method: 'POST',
@@ -762,6 +783,13 @@ export default function AdminPanel() {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
+    if (IS_STATIC_DEMO) {
+      const session = getDemoSession();
+      if (!session.authenticated) setAuthState('guest');
+      else if (session.role === 'admin') setAuthState('authenticated');
+      else setAuthState('forbidden');
+      return;
+    }
     void fetch('/api/auth')
       .then((res) => res.json())
       .then((data: { authenticated?: boolean; role?: 'admin' | 'customer' | null }) => {
@@ -834,6 +862,11 @@ export default function AdminPanel() {
   };
 
   const logout = async () => {
+    if (IS_STATIC_DEMO) {
+      logoutDemoSession();
+      setAuthState('guest');
+      return;
+    }
     await fetch('/api/auth', { method: 'DELETE' });
     setAuthState('guest');
   };
