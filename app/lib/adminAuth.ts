@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 
 export type UserRole = 'admin' | 'customer';
@@ -17,8 +17,12 @@ export const SESSION_COOKIE_NAME = 'rc_session';
 export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
 export const MIN_SECRET_LENGTH = 32;
 
+const KNOWN_PLACEHOLDER_SECRET_HASHES = new Set([
+  // SHA-256 of legacy hardcoded demo secret
+  '9627fdc7ba6d45e9968160eed1cf9dd9c66a993e7f919a6a3029b21c72081c21',
+]);
+
 const KNOWN_PLACEHOLDER_SECRETS = new Set([
-  'rifat-center-local-demo-secret',
   'gizli-anahtar',
   'secret',
   'changeme',
@@ -47,6 +51,8 @@ export function getSessionSecret(): string | null {
   if (!raw) return null;
   if (raw.length < MIN_SECRET_LENGTH) return null;
   if (KNOWN_PLACEHOLDER_SECRETS.has(raw.toLowerCase())) return null;
+  const rawHash = createHash('sha256').update(raw.toLowerCase()).digest('hex');
+  if (KNOWN_PLACEHOLDER_SECRET_HASHES.has(rawHash)) return null;
   // Reject trivial single-character or low-entropy repeated secrets
   if (new Set(raw).size < 8) return null;
   return raw;
