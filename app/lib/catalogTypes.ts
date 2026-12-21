@@ -1,3 +1,7 @@
+import { calculateDiscountedPrice, money } from './pricing';
+
+export { money };
+
 export const CATEGORIES = {
   Gıda: ['Atıştırmalık', 'İçecekler', 'Kahvaltılık', 'Kuru Gıda', 'Konserve & Sos'],
   Temizlik: ['Çamaşır Yıkama', 'Bulaşık Yıkama', 'Ev Temizliği', 'Kağıt Ürünler', 'Haşere Kovucu'],
@@ -58,13 +62,8 @@ export type CatalogData = {
   settings: StoreSettings;
 };
 
-export const money = new Intl.NumberFormat('tr-TR', {
-  style: 'currency',
-  currency: 'TRY',
-});
-
 export const discountedPrice = (product: Pick<Product, 'price' | 'discount'>) =>
-  product.price * (1 - product.discount / 100);
+  calculateDiscountedPrice(product.price, product.discount);
 
 export const defaultProducts: Product[] = [
   { id: '1', name: 'Filiz Burgu Makarna 500 gr', price: 329.9, category: 'Gıda', subCategory: 'Kuru Gıda', boxCount: 12, icon: '🍝', imageUrl: '', discount: 14, campaign: true },

@@ -40,7 +40,7 @@ export default function Home() {
     void loadCatalog();
     void useCartStore.persist.rehydrate();
     if (IS_STATIC_DEMO) {
-      setSession(getDemoSession());
+      queueMicrotask(() => setSession(getDemoSession()));
       return;
     }
     void fetch('/api/auth')
