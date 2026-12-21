@@ -1,23 +1,39 @@
 import { NextResponse } from 'next/server';
-import { isAdminAuthenticated } from '@/app/lib/adminAuth';
-import { readCatalog, writeCatalog } from '@/app/lib/catalogDb';
-import { CatalogData } from '@/app/lib/catalogTypes';
+import { requireAdminApi } from '@/app/lib/apiSecurity';
+import { CatalogStorageError, readCatalog, writeCatalog } from '@/app/lib/catalogDb';
+import { validateCatalogData } from '@/app/lib/catalogValidation';
 
 export async function GET() {
-  const catalog = await readCatalog();
-  return NextResponse.json(catalog);
+  try {
+    const catalog = await readCatalog();
+    return NextResponse.json(catalog);
+  } catch (error) {
+    if (error instanceof CatalogStorageError) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    return NextResponse.json({ error: 'Katalog yüklenemedi.' }, { status: 500 });
+  }
 }
 
 export async function PUT(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: 'Yetkisiz erişim.' }, { status: 401 });
+  const guard = await requireAdminApi(request);
+  if (!guard.ok) {
+    return guard.response;
   }
 
-  const body = (await request.json().catch(() => null)) as CatalogData | null;
-  if (!body || !Array.isArray(body.products) || !Array.isArray(body.heroSlides)) {
-    return NextResponse.json({ error: 'Geçersiz katalog verisi.' }, { status: 400 });
+  const body = await request.json().catch(() => null);
+  const validated = validateCatalogData(body);
+  if (!validated.ok) {
+    return NextResponse.json({ error: validated.error }, { status: 400 });
   }
 
-  const saved = await writeCatalog(body);
-  return NextResponse.json(saved);
+  try {
+    const saved = await writeCatalog(validated.data);
+    return NextResponse.json(saved);
+  } catch (error) {
+    if (error instanceof CatalogStorageError) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    return NextResponse.json({ error: 'Katalog kaydedilemedi.' }, { status: 500 });
+  }
 }
