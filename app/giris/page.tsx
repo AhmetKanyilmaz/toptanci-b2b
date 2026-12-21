@@ -63,6 +63,11 @@ export default function LoginPage() {
 
         <h1 className="text-2xl font-black text-[#17213a]">Hesap Girişi</h1>
         <p className="mt-1 text-xs text-slate-500">Devam etmek için kullanıcı adı ve şifrenizle giriş yapın.</p>
+        {IS_STATIC_DEMO && (
+          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
+            Statik Demo Modu: Bu oturum yalnızca tarayıcıda gösterim amaçlıdır ve sunucu API yetkisi vermez.
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block text-xs font-black text-slate-600">
