@@ -34,6 +34,10 @@ Eski sabit anahtar Git geçmişinde yer alabildiği için, daha önce gerçek bi
 - **Bellek İçi Rate Limiting:** Giriş denemesi sınırlaması (`15 dakikada 10 deneme`) tek sunucu belleğinde tutulur; yatay ölçekli ortamlarda Redis gibi merkezi bir store gerektirir.
 - **Oturum İptali:** HMAC imzalı stateless çerezler 8 saatlik `exp` süresine sahiptir; sunucu tarafında bireysel token kara listesi tutulmadığından acil toplu iptal için `ADMIN_SESSION_SECRET` rotasyonu gerekir.
 
-## 6. Güvenlik Açığı Bildirimi
+## 6. Bağımlılık Güvenliği
+
+- `next` ve `eslint-config-next` `16.5.3` sürümüne güncellenmiş, geçişli bağımlılıklar `npm audit fix` ile yamalanmıştır (`npm audit --omit=dev` ve `npm audit`: `0` güvenlik açığı).
+
+## 7. Güvenlik Açığı Bildirimi
 
 Bir güvenlik açığı tespit ederseniz, herkese açık issue açmak yerine doğrudan depo sahibi ile iletişime geçerek yeniden üretim adımlarını ve etki analizini paylaşın.

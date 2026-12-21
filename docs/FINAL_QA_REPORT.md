@@ -37,7 +37,7 @@
 
 ## 5. Değiştirilen ve Eklenen Dosyalar
 
-- **Düzenlenenler:** `app/lib/adminAuth.ts`, `app/api/auth/route.ts`, `app/lib/catalogDb.ts`, `app/lib/catalogTypes.ts`, `app/api/catalog/route.ts`, `app/api/upload/route.ts`, `app/lib/demoClient.ts`, `app/store/cartStore.ts`, `app/sepet/page.tsx`, `app/giris/page.tsx`, `app/page.tsx`, `app/admin/page.tsx`, `app/components/BrandLogo.tsx`, `next.config.ts`, `eslint.config.mjs`, `package.json`, `.gitignore`, `README.md`
+- **Düzenlenenler:** `app/lib/adminAuth.ts`, `app/api/auth/route.ts`, `app/lib/catalogDb.ts`, `app/lib/catalogTypes.ts`, `app/api/catalog/route.ts`, `app/api/upload/route.ts`, `app/lib/demoClient.ts`, `app/store/cartStore.ts`, `app/sepet/page.tsx`, `app/giris/page.tsx`, `app/page.tsx`, `app/admin/page.tsx`, `app/components/BrandLogo.tsx`, `next.config.ts`, `eslint.config.mjs`, `package.json`, `package-lock.json`, `.gitignore`, `README.md`, `SECURITY.md`, `CHANGELOG.md`
 - **Eklenenler:** `app/lib/apiSecurity.ts`, `app/lib/catalogValidation.ts`, `app/lib/uploadValidation.ts`, `app/lib/pricing.ts`, `tsconfig.test.json`, `tests/security.test.ts`, `tests/business.test.ts`, `.github/workflows/ci.yml`, `.env.example`, `SECURITY.md`, `CHANGELOG.md`, `docs/BASELINE.md`, `docs/FINAL_QA_REPORT.md`, `docs/screenshots/admin-panel.png`
 
 ## 6. Test Sayıları ve Gerçek Sonuçları
@@ -54,15 +54,15 @@
 
 ## 8. Build Sonuçları
 
-- **Production Build (`npm run build`):** Başarılı (`10/10` statik sayfa + `/api/auth`, `/api/catalog`, `/api/upload` dinamik rotaları).
-- **GitHub Pages Statik Build (`GITHUB_PAGES=true`):** Başarılı (`7/7` statik sayfa, `out/` içinde 80 dosya).
+- **Production Build (`npm run build`, Next.js 16.5.3):** Başarılı (`10/10` statik sayfa + `/api/auth`, `/api/catalog`, `/api/upload` dinamik rotaları).
+- **GitHub Pages Statik Build (`GITHUB_PAGES=true`, Next.js 16.5.3):** Başarılı (`7/7` statik sayfa, `out/` içinde 61 dosya).
 
 ## 9. Responsive ve Tarayıcı Doğrulama Sonuçları
 
-Canlı sunucu (`http://127.0.0.1:3005`, `next start` + `ADMIN_PASSWORD_HASH`) üzerinde doğrulandı:
-- **Rotalar:** `/`, `/giris`, `/sepet`, `/admin` (yetkisiz koruma ve `qaadmin` girişi sonrası) HTTP `200`, **0 konsol hatası**, **0 kırık görünür görsel**.
-- **İşlevsellik:** Arama filtreleme (`14 -> 1 -> 14`), kategori mega menüsü (`Gıda`), sepete ekleme (`Sepetim 1`), `/sepet` miktar/fiyat güncelleme (`₺3.000,00 -> ₺6.000,00 -> ₺3.000,00`), üretim modunda `admin/admin123` reddi (`HTTP 401`) ve `ADMIN_PASSWORD_HASH` ile `/admin` girişi (`HTTP 200` + 6 sekme doğrulaması).
-- **Yatay Taşma (`360px`, `390px`, `768px`, `1024px`, `1440px`):** `/`, `/sepet` ve `/admin` sayfalarında `scrolledX = 0`, yatay taşma yok. *(Küçük görsel not: `360px` mobil `/admin` üst çubuğunda `Siteyi Görüntüle →` butonu 3 satıra sarıyor.)*
+Canlı sunucu (`http://127.0.0.1:3005`, `next@16.5.3` + `ADMIN_PASSWORD_HASH`) üzerinde doğrulandı:
+- **Rotalar:** `/`, `/giris`, `/sepet`, `/admin` doğrudan HTTP `200`, `0` konsol hatası, `0` kırık görünür görsel.
+- **İşlevsellik:** Arama filtreleme (`14 -> 1 -> 14`), kategori mega menüsü (`Gıda`), sepete ekleme (`Sepetim`), `/sepet` miktar/fiyat güncelleme (`₺6.000,00 -> ₺9.000,00`), `WhatsApp'tan Sipariş Ver` butonu, üretim modunda `admin/admin123` reddi (`HTTP 401`) ve `ADMIN_PASSWORD_HASH` ile `/admin` girişi (`HTTP 200` + 6 sekme doğrulaması).
+- **Yatay Taşma (`360px`, `390px`, `768px`, `1024px`, `1440px`):** `/`, `/sepet` ve `/admin` sayfalarında yatay taşma yok (`scrolledX = 0`).
 
 ## 10. Önceki ve Sonraki Ölçümler
 
@@ -70,15 +70,19 @@ Canlı sunucu (`http://127.0.0.1:3005`, `next start` + `ADMIN_PASSWORD_HASH`) ü
 |--------|--------------|---------------|
 | ESLint | 2 hata, 1 uyarı | **0 hata, 0 uyarı** |
 | Otomatik Testler | 0 test | **12 test (12/12 PASS)** |
+| `npm audit --omit=dev` | 7 açık (1 Critical, 4 High, 2 Moderate) | **0 açık** |
+| `npm audit` (tüm bağımlılıklar) | 19 açık (2 Critical, 8 High, 9 Moderate) | **0 açık** |
 | Oturum Anahtarı | Sabit fallback (`rifat-center-local-demo-secret`) | **Zorunlu >=32 karakter env secret** |
 | Token Süre Kontrolü | Yok | **8 saat `exp` + `iat` doğrulaması** |
 | Katalog Bozuk JSON | Üzerine varsayılan yazılıyor | **Mevcut dosya korunuyor + `.bak` + atomik yazma** |
 | Upload Doğrulama | Yalnızca MIME başlığı | **Magic bytes + uzantı + boyut + UUID + `nosniff`** |
 
-## 11. Kalan Teknik Borçlar
+## 11. Bağımlılık Güncellemeleri ve Kalan Teknik Borçlar
 
-- **Bağımlılık Güvenlik Açıkları (`npm audit --omit=dev`):** 7 açık (2 moderate, 4 high, 1 critical — `next@16.2.10` ve geçişli `postcss`, `sharp`, `nanoid`, `source-map-js`, `baseline-browser-mapping`, `semver`; devDependencies dahil toplam 19 açık). Uyumlu `next` yama yükseltmesi (`16.5.3+`) bağımlılık aralığı dışında olduğu için otomatik zorlanmadı.
-- **360px Admin Üst Çubuk Görünümü:** `app/admin/page.tsx` üst çubuğunda 360px genişlikte `Siteyi Görüntüle →` butonu sıkışmaktadır.
+- **Güncellenen Bağımlılıklar (Phase 10):** `next` (`16.2.10` → `16.5.3`), `eslint-config-next` (`16.2.10` → `16.5.3`) ve `npm audit fix` ile geçişli paketler (`baseline-browser-mapping`, `nanoid`, `postcss`, `semver`, `sharp`, `source-map-js`, `brace-expansion`, `browserslist`, `cross-spawn`, `js-yaml`, `minimatch`, `zod`, `@typescript-eslint/*`).
+- **Kalan Bağımlılık Açığı:** **0** (`npm audit --omit=dev` ve `npm audit` temiz).
+- **Kalan Görsel Not:** `app/admin/page.tsx` üst çubuğunda `360px` mobil genişlikte `Siteyi Görüntüle →` butonu 3 satıra sarmaktadır.
+- **README Şeffaflığı:** `README.md` dosyasına **Geliştirme Süreci ve Yapay Zekâ Kullanımı** bölümü eklendi.
 
 ## 12. Bilinen Üretim Sınırlamaları
 

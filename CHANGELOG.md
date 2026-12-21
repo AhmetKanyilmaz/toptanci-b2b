@@ -2,6 +2,10 @@
 
 ## [Unreleased] - `feature/security-quality-improvements`
 
+### Bağımlılık Güvenliği ve Şeffaflık (Phase 10)
+- `next` ve `eslint-config-next` `16.2.10` sürümünden `16.5.3` sürümüne (non-major) güncellendi; `npm audit fix` ile geçişli bağımlılıklar yamalandı (`npm audit --omit=dev`: 7 açık → 0 açık; `npm audit`: 19 açık → 0 açık).
+- `README.md` dosyasına **Geliştirme Süreci ve Yapay Zekâ Kullanımı** bölümü eklendi.
+
 ### Güvenlik
 - Sabit varsayılan `ADMIN_SESSION_SECRET` (`rifat-center-local-demo-secret`) kaldırıldı; en az 32 karakterli, placeholder olmayan ortam değişkeni zorunlu hale getirildi.
 - `createSessionToken` ve `verifySessionToken` içine `iat`/`exp` (8 saat TTL) eklendi.
