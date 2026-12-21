@@ -16,7 +16,19 @@ const nextConfig: NextConfig = {
           NEXT_PUBLIC_STATIC_DEMO: "true",
         },
       }
-    : {}),
+    : {
+        async headers() {
+          return [
+            {
+              source: "/uploads/:path*",
+              headers: [
+                { key: "X-Content-Type-Options", value: "nosniff" },
+                { key: "Content-Security-Policy", value: "default-src 'none'; img-src 'self'; sandbox" },
+              ],
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;
