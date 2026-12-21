@@ -25,12 +25,17 @@ const writeLocks = new Map<string, Promise<unknown>>();
 function withWriteLock<T>(filePath: string, task: () => Promise<T>): Promise<T> {
   const prev = writeLocks.get(filePath) ?? Promise.resolve();
   const next = prev.then(task, task);
-  const cleanup = next.finally(() => {
-    if (writeLocks.get(filePath) === cleanup) {
-      writeLocks.delete(filePath);
-    }
-  });
-  writeLocks.set(filePath, cleanup);
+  const tail = next
+    .then(
+      () => undefined,
+      () => undefined
+    )
+    .finally(() => {
+      if (writeLocks.get(filePath) === tail) {
+        writeLocks.delete(filePath);
+      }
+    });
+  writeLocks.set(filePath, tail);
   return next;
 }
 

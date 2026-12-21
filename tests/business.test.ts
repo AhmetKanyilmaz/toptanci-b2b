@@ -104,6 +104,34 @@ test('Catalog atomic write preserves previous valid data on validation error and
   });
 });
 
+test('Write lock cleans up after disk write failure and allows subsequent writes', async () => {
+  await withTempDir(async (dir) => {
+    // Create a file where a directory is expected so mkdir/write fails inside withWriteLock
+    const blockerFile = path.join(dir, 'blocker');
+    await writeFile(blockerFile, 'not-a-dir', 'utf8');
+    const blockedCatalogPath = path.join(blockerFile, 'catalog.json');
+
+    await assert.rejects(
+      () => writeCatalog(defaultCatalogData, blockedCatalogPath),
+      (err: unknown) => err instanceof Error
+    );
+
+    // Replace blocker with a real directory and verify subsequent write succeeds using the same path
+    await rm(blockerFile, { force: true });
+    const saved = await writeCatalog(
+      {
+        ...defaultCatalogData,
+        settings: { ...defaultCatalogData.settings, storeName: 'Kurtarılan Mağaza' },
+      },
+      blockedCatalogPath
+    );
+    assert.equal(saved.settings.storeName, 'Kurtarılan Mağaza');
+
+    const loaded = await readCatalog(blockedCatalogPath);
+    assert.equal(loaded.settings.storeName, 'Kurtarılan Mağaza');
+  });
+});
+
 test('Upload validation verifies magic bytes, MIME, extension, and size limits', () => {
   const validPngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d]);
   const validJpgBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01]);

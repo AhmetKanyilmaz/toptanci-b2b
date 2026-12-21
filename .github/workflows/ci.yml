@@ -40,8 +40,8 @@ jobs:
             exit 1
           fi
 
-      - name: Dependency audit (report)
-        run: npm audit --audit-level=high || true
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Production build
         run: npm run build

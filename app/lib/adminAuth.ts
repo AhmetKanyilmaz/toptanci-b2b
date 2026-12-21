@@ -32,8 +32,20 @@ const KNOWN_PLACEHOLDER_SECRETS = new Set([
   'admin-secret',
   'session-secret',
   'your-secret-here',
+  'replace_with_at_least_32_char_random_secret',
   '12345678901234567890123456789012',
 ]);
+
+const PLACEHOLDER_SUBSTRINGS = [
+  'replace_with',
+  'replace-with',
+  'placeholder',
+  'example_secret',
+  'example-secret',
+  'your_secret',
+  'your-secret',
+  'changeme',
+];
 
 export class AuthConfigurationError extends Error {
   constructor(message = 'Sunucu kimlik doğrulama yapılandırması eksik veya geçersiz.') {
@@ -50,8 +62,10 @@ export function getSessionSecret(): string | null {
   const raw = process.env.ADMIN_SESSION_SECRET?.trim();
   if (!raw) return null;
   if (raw.length < MIN_SECRET_LENGTH) return null;
-  if (KNOWN_PLACEHOLDER_SECRETS.has(raw.toLowerCase())) return null;
-  const rawHash = createHash('sha256').update(raw.toLowerCase()).digest('hex');
+  const lower = raw.toLowerCase();
+  if (KNOWN_PLACEHOLDER_SECRETS.has(lower)) return null;
+  if (PLACEHOLDER_SUBSTRINGS.some((token) => lower.includes(token))) return null;
+  const rawHash = createHash('sha256').update(lower).digest('hex');
   if (KNOWN_PLACEHOLDER_SECRET_HASHES.has(rawHash)) return null;
   // Reject trivial single-character or low-entropy repeated secrets
   if (new Set(raw).size < 8) return null;

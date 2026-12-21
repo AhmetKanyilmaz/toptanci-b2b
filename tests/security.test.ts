@@ -62,6 +62,14 @@ test('Secret validation: missing, empty, weak, and placeholder secrets are rejec
     assert.equal(getSessionSecret(), null);
   });
 
+  withEnv({ ADMIN_SESSION_SECRET: 'REPLACE_WITH_AT_LEAST_32_CHAR_RANDOM_SECRET' }, () => {
+    assert.equal(getSessionSecret(), null);
+  });
+
+  withEnv({ ADMIN_SESSION_SECRET: 'example-secret-value-for-documentation-only-1234' }, () => {
+    assert.equal(getSessionSecret(), null);
+  });
+
   withEnv({ ADMIN_SESSION_SECRET: VALID_TEST_SECRET }, () => {
     assert.equal(getSessionSecret(), VALID_TEST_SECRET);
   });
