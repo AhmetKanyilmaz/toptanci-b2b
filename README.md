@@ -1,68 +1,94 @@
 # Toptancım — B2B Toptan E-Ticaret Platformu
 
-İşletmeler için koli ve birim bazlı fiyatlandırma, dinamik vitrin yönetimi, yerel dosya yükleme ve WhatsApp üzerinden hızlı sipariş akışı sunan **Next.js 16 (App Router)** tabanlı B2B toptan alışveriş uygulaması.
+İşletmeler için koli ve birim bazlı fiyatlandırma, dinamik vitrin yönetimi, güvenli görsel yükleme ve WhatsApp üzerinden sipariş özeti akışı sunan **Next.js 16 (App Router)** tabanlı B2B toptan alışveriş uygulaması.
 
-## Canlı Demo (GitHub Pages)
-
-- **Canlı Demo:** [https://ahmetkanyilmaz.github.io/toptanci-b2b/](https://ahmetkanyilmaz.github.io/toptanci-b2b/)
-
-> Not: GitHub Pages statik barındırma sunduğu için canlı demoda yapılan admin değişiklikleri ve görsel yüklemeleri tarayıcının `localStorage` alanında saklanır. Tam sunucu tarafı kalıcılık için yerel kurulum (`npm run dev`) kullanabilirsiniz.
-
-## Demo / Admin Paneli Giriş Bilgileri
-
-Uygulamayı incelemek veya yönetim panelini test etmek için `/giris` sayfasından aşağıdaki demo hesaplarıyla giriş yapabilirsiniz:
-
-| Rol | Giriş Sayfası | Kullanıcı Adı | Şifre | Erişim |
-| --- | --- | --- | --- | --- |
-| **Yönetici (Admin)** | `/giris` → `/admin` | `admin` | `admin123` | Ürün, vitrin, afiş, kampanya ve mağaza ayarları yönetimi |
-| **Müşteri (Demo)** | `/giris` | `musteri` | `musteri123` | Standart müşteri oturumu |
-
-## Özellikler
-
-- **Vitrin & Katalog (`/`)**
-  - Ana kategori ve alt kategori filtrelemeli canlı arama (`SearchBox`) ve mega menü (`CategoryMenuModal`)
-  - Otomatik dönen **Ana Vitrin Slider**, **Yan Afiş Slider**, **Yan Ürün Vitrini** ve **Bugünün Yıldız Ürünleri**
-  - Koli fiyatı ve indirim oranı üzerinden otomatik **birim (adet) fiyat** hesaplama
-- **Sepet & WhatsApp Sipariş (`/sepet`)**
-  - `localStorage` kalıcılığına sahip Zustand sepet yönetimi
-  - Firma adı, iletişim telefonu ve sipariş notu alanlarıyla formatlanmış **WhatsApp sipariş özeti**
-  - Admin panelinden dinamik olarak güncellenebilen mağaza adı ve WhatsApp numarası
-- **Rol Tabanlı Kimlik Doğrulama (`/giris` & `/admin`)**
-  - `admin` ve `customer` rolleriyle HMAC imzalı HTTP-only çerez tabanlı oturum yönetimi
-  - Yönetim paneli bağlantısı yalnızca `admin` rolüyle giriş yapıldığında vitrinde görünür; müşteri hesapları `/admin` rotasına ve yazma API'lerine erişemez
-  - Varsayılan hesaplar: Yönetici (`admin` / `admin123`), Müşteri (`musteri` / `musteri123`)
-- **Yönetim Paneli (`/admin`)**
-  - Ürün ekleme, silme ve satır içi koli fiyatı / adet / indirim / kampanya güncelleme
-  - Afişler için sürükle-bırak odak noktası ve yakınlaştırma (`BannerCropEditor`)
-  - Sunucu tarafı görsel yükleme (`POST /api/upload` → `public/uploads/`)
-- **Sıfır Kurulumlu Yerel Backend**
-  - Harici veritabanı veya bulut hesabı gerektirmez. Katalog verileri `data/catalog.json` üzerinde, yüklenen görseller `public/uploads/` klasöründe saklanır.
-
-## Teknoloji Yığını
+## Kullanılan Teknolojiler
 
 - **Framework:** Next.js 16 (App Router, Route Handlers)
 - **Arayüz:** React 19, Tailwind CSS v4, TypeScript
 - **Durum Yönetimi:** Zustand (`useCatalogStore`, `useCartStore`)
+- **Test & Kalite:** Node.js Test Runner (`node:test`), ESLint 9, TypeScript (`tsc --noEmit`)
 
-## Kurulum ve Çalıştırma
+## Uygulama Özellikleri
+
+- **Vitrin & Katalog (`/`):** Kategori mega menüsü (`CategoryMenuModal`), canlı arama (`SearchBox`), ana vitrin slider, yan vitrin ve yıldız ürünler.
+- **Kuruş Bazlı Fiyat & Sepet (`/sepet`):** Koli ve indirimli birim fiyat hesaplamaları kuruş bazlı tam sayı aritmetiğiyle yapılır; WhatsApp sipariş mesajı oluşturulurken ürün fiyatları güncel katalogdan doğrulanır. *(Not: WhatsApp siparişi ödeme tahsilatı veya kesinleşmiş sipariş değil, sipariş talebi iletimidir.)*
+- **Yönetim Paneli (`/admin`):** Ürün ekleme/silme/güncelleme, slider odak/yakınlaştırma düzenleyici, görsel yükleme (`POST /api/upload`) ve mağaza ayarları.
+- **İki Çalışma Modu:** Gerçek sunucu modu (HMAC imzalı `HttpOnly` çerez + `data/catalog.json`) ve statik GitHub Pages demo modu (`localStorage`).
+
+## Ekran Görüntüleri
+
+Yönetim paneli doğrulama ekran görüntüsü:
+
+![Yönetim Paneli](docs/screenshots/admin-panel.png)
+
+## Yerel Kurulum
 
 ```bash
-npm install
+npm ci
+cp .env.example .env.local
+```
+
+### Güvenli Oturum Anahtarı Oluşturma
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Üretilen değeri `.env.local` içindeki `ADMIN_SESSION_SECRET` alanına yazın. Üretimde parola için `scrypt` hash üretimi:
+
+```bash
+node -e "const c=require('crypto'),s=c.randomBytes(16).toString('hex');console.log('scrypt$'+s+'$'+c.scryptSync('GUCLU_PAROLA',s,64).toString('hex'))"
+```
+
+### Gerçek Sunucu Modu
+
+```bash
 npm run dev
+# veya üretim derlemesi için:
+npm run build
+npm run start
 ```
 
-Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın.
+### Statik GitHub Pages Demo Modu
 
-### Opsiyonel Ortam Değişkenleri (`.env.local`)
+- **Canlı Demo:** [https://ahmetkanyilmaz.github.io/toptanci-b2b/](https://ahmetkanyilmaz.github.io/toptanci-b2b/)
+- Statik mod (`GITHUB_PAGES=true`) sunucu API rotaları olmadan dışa aktarılır ve değişiklikleri yalnızca tarayıcı `localStorage` alanında tutar.
 
-```env
-ADMIN_PASSWORD=admin123
-ADMIN_SESSION_SECRET=gizli-anahtar
-NEXT_PUBLIC_WHATSAPP_NUMBER=905555555555
+### Demo Giriş Bilgileri (Yalnızca Demo Modu)
+
+Aşağıdaki bilgiler **yalnızca statik GitHub Pages demosu** veya yerel geliştirmede `ENABLE_DEMO_AUTH=true` ayarlandığında geçerlidir. **Üretim modunda (`NODE_ENV=production`) kesinlikle devre dışıdır.**
+
+| Rol | Kullanıcı Adı | Demo Parola |
+| --- | --- | --- |
+| **Yönetici (DEMO)** | `admin` | `admin123` |
+| **Müşteri (DEMO)** | `musteri` | `musteri123` |
+
+## Testlerin Çalıştırılması
+
+```bash
+npm run typecheck
+npm run lint
+npm test
 ```
 
-## Komutlar
+## Build ve Yayınlama
 
-- `npm run dev` — Geliştirme sunucusunu başlatır
-- `npm run build` — Üretim derlemesini oluşturur
-- `npm run lint` — ESLint kontrollerini çalıştırır
+- **Üretim build:** `npm run build`
+- **GitHub Pages statik export:** `.github/workflows/pages.yml` üzerinden `main` dalına push yapıldığında otomatik yayınlanır.
+- **Kalite kapısı:** `.github/workflows/ci.yml` typecheck, lint, test, secret taraması, üretim build ve statik export kontrollerini çalıştırır.
+
+## Bilinen Mimari Sınırlamalar
+
+- Katalog verileri `data/catalog.json` dosyasında tutulur; çoklu sunucu instance'ı yerine tek sunucu kurulumu için uygundur.
+- Giriş rate limiting bellek içi tutulur; dağıtık ortamlar için merkezi bir store gerektirir.
+- WhatsApp sipariş akışı müşteriyi `wa.me` bağlantısına yönlendirir; sunucu tarafında sipariş/ödeme kaydı tutmaz.
+
+## Geliştirme Süreci ve Yapay Zekâ Kullanımı
+
+Bu proje, yapay zekâ destekli geliştirme araçlarından yararlanılarak geliştirilmiştir.
+
+- **Yapay zekâ desteği kullanılan alanlar:** İlk uygulama iskeletinin ve bileşenlerin oluşturulması, güvenlik açıklarının analizi ve giderilmesi, hata ayıklama, kod refactoring, otomatik testlerin (`tests/security.test.ts`, `tests/business.test.ts`) yazılması ve dokümantasyonun (`SECURITY.md`, `CHANGELOG.md`, `docs/FINAL_QA_REPORT.md`) hazırlanması.
+- **Proje kapsamı ve iş gereksinimleri:** B2B koli/birim fiyatlandırma, kategori ve vitrin yönetimi, GitHub Pages statik demo modu ile yerel JSON sunucu modunun birlikte desteklenmesi ve WhatsApp üzerinden sipariş talebi iletimi gibi temel gereksinimler proje hedefleri doğrultusunda şekillendirilmiştir.
+- **Doğrulama yöntemi:** Yapılan iyileştirmeler otomatik `tsc --noEmit`, `eslint`, `node --test` güvenlik/iş mantığı testleri, üretim ve statik export derlemeleri ile tarayıcı üzerinden gerçekleştirilen canlı kontrollerle doğrulanmıştır.
+- **Tamamlanmamış özellikler ve sınırlamalar:** Gerçek ödeme entegrasyonu, veritabanı tabanlı çoklu sunucu desteği ve sunucu tarafında kalıcı sipariş takibi bu sürümün kapsamında değildir.

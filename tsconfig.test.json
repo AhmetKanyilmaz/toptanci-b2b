@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": ".test-dist",
+    "rootDir": "."
+  },
+  "include": [
+    "tests/**/*.ts",
+    "app/lib/adminAuth.ts",
+    "app/lib/apiSecurity.ts",
+    "app/lib/catalogDb.ts",
+    "app/lib/catalogTypes.ts",
+    "app/lib/catalogValidation.ts",
+    "app/lib/uploadValidation.ts",
+    "app/lib/pricing.ts",
+    "app/store/cartStore.ts"
+  ]
+}

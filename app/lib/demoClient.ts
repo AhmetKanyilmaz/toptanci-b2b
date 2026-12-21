@@ -58,12 +58,30 @@ export function logoutDemoSession(): void {
   }
 }
 
+const ALLOWED_DEMO_IMAGE_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+const MAX_DEMO_IMAGE_BYTES = 5 * 1024 * 1024;
+
 export function readFileAsDataUrl(file: File): Promise<string> {
+  if (!ALLOWED_DEMO_IMAGE_TYPES.has(file.type.toLowerCase())) {
+    return Promise.reject(new Error('Sadece JPG, PNG, WebP veya GIF görselleri yüklenebilir.'));
+  }
+  if (file.size <= 0 || file.size > MAX_DEMO_IMAGE_BYTES) {
+    return Promise.reject(new Error('Görsel boyutu 1 bayt ile 5 MB arasında olmalıdır.'));
+  }
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') resolve(reader.result);
-      else reject(new Error('Görsel okunamadı'));
+      if (typeof reader.result === 'string' && reader.result.startsWith('data:image/')) {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Görsel okunamadı'));
+      }
     };
     reader.onerror = () => reject(new Error('Görsel okunamadı'));
     reader.readAsDataURL(file);

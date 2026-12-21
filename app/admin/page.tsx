@@ -784,10 +784,12 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (IS_STATIC_DEMO) {
-      const session = getDemoSession();
-      if (!session.authenticated) setAuthState('guest');
-      else if (session.role === 'admin') setAuthState('authenticated');
-      else setAuthState('forbidden');
+      queueMicrotask(() => {
+        const session = getDemoSession();
+        if (!session.authenticated) setAuthState('guest');
+        else if (session.role === 'admin') setAuthState('authenticated');
+        else setAuthState('forbidden');
+      });
       return;
     }
     void fetch('/api/auth')

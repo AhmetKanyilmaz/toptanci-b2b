@@ -1,0 +1,54 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies (lockfile)
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Automated tests
+        run: npm test
+
+      - name: Secret scan
+        run: |
+          if grep -rnE 'ghp_|gho_|AIza|AKIA|BEGIN PRIVATE KEY|rifat-center-local-demo-secret' \
+            --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.test-dist --exclude-dir=.git \
+            --exclude-dir=docs --exclude='*.test.ts' app/ next.config.ts .env.example 2>/dev/null; then
+            echo "Potential hardcoded secret detected!"
+            exit 1
+          fi
+
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Production build
+        run: npm run build
+
+      - name: Static GitHub Pages build verification
+        env:
+          GITHUB_PAGES: "true"
+        run: |
+          rm -rf app/api
+          npm run build

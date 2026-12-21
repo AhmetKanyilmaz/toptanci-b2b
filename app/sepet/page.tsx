@@ -3,11 +3,18 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import BrandLogo from '../components/BrandLogo';
+import {
+  buildWhatsAppOrderMessage,
+  calculateCartTotal,
+  calculateLineTotal,
+  resolveAuthoritativeCartItems,
+} from '../lib/pricing';
 import { useCartStore } from '../store/cartStore';
 import { money, useCatalogStore } from '../store/catalogStore';
 
 export default function CartPage() {
-  const { items, updateQuantity, removeItem, clearCart, totalPrice } = useCartStore();
+  const { items, updateQuantity, removeItem, clearCart } = useCartStore();
+  const products = useCatalogStore((state) => state.products);
   const settings = useCatalogStore((state) => state.settings);
   const loadCatalog = useCatalogStore((state) => state.loadCatalog);
 
@@ -15,36 +22,26 @@ export default function CartPage() {
   const [contactPhone, setContactPhone] = useState('');
   const [orderNote, setOrderNote] = useState('');
 
+  const resolvedItems = products.length ? resolveAuthoritativeCartItems(items, products) : items;
+  const resolvedTotal = calculateCartTotal(resolvedItems);
+
   useEffect(() => {
     void useCartStore.persist.rehydrate();
     void loadCatalog();
   }, [loadCatalog]);
 
   const sendToWhatsApp = () => {
-    if (items.length === 0) return;
+    if (resolvedItems.length === 0) return;
 
     const phoneNumber = (settings.whatsappNumber || '905555555555').replace(/\D/g, '');
-    let message = `Merhaba ${settings.storeName}, toptan sitenizden yeni bir sipariş oluşturmak istiyorum:\n\n`;
-
-    if (companyName.trim() || contactPhone.trim()) {
-      message += `*Müşteri Bilgileri*\n`;
-      if (companyName.trim()) message += `Firma / İşletme: ${companyName.trim()}\n`;
-      if (contactPhone.trim()) message += `İletişim: ${contactPhone.trim()}\n`;
-      message += `\n`;
-    }
-
-    items.forEach((item, index) => {
-      message += `${index + 1}. ${item.name}\n`;
-      message += `Miktar: ${item.quantity} koli\n`;
-      message += `Ara Toplam: ${money.format(item.price * item.quantity)}\n\n`;
+    const message = buildWhatsAppOrderMessage({
+      storeName: settings.storeName,
+      items: resolvedItems,
+      catalogProducts: products,
+      companyName,
+      contactPhone,
+      orderNote,
     });
-
-    message += `-------------------\n`;
-    message += `*Genel Toplam: ${money.format(totalPrice())}*\n`;
-    if (orderNote.trim()) {
-      message += `Not: ${orderNote.trim()}\n`;
-    }
-    message += `\nTeyit için dönüş yapmanızı rica ederim.`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
@@ -79,7 +76,7 @@ export default function CartPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
-            {items.length} ürün • Toplam {money.format(totalPrice())}
+            {resolvedItems.length} ürün • Toplam {money.format(resolvedTotal)}
           </div>
         </div>
 
@@ -116,7 +113,7 @@ export default function CartPage() {
               </div>
 
               <ul className="space-y-3">
-                {items.map((item) => (
+                {resolvedItems.map((item) => (
                   <li
                     key={item.id}
                     className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-amber-300 hover:bg-white"
@@ -149,7 +146,9 @@ export default function CartPage() {
                         </div>
                         <div className="min-w-[100px] text-right">
                           <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Ara toplam</p>
-                          <p className="text-lg font-black text-slate-900">{money.format(item.price * item.quantity)}</p>
+                          <p className="text-lg font-black text-slate-900">
+                            {money.format(calculateLineTotal(item.price, item.quantity))}
+                          </p>
                         </div>
                         <button
                           onClick={() => removeItem(item.id)}
@@ -171,7 +170,7 @@ export default function CartPage() {
                 <div className="mt-4 flex items-end justify-between">
                   <div>
                     <p className="text-sm text-slate-300">Toplam tutar</p>
-                    <p className="text-3xl font-black">{money.format(totalPrice())}</p>
+                    <p className="text-3xl font-black">{money.format(resolvedTotal)}</p>
                   </div>
                   <div className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold">Hızlı sipariş</div>
                 </div>
