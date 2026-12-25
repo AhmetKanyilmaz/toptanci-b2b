@@ -84,11 +84,3 @@ npm test
 - Giriş rate limiting bellek içi tutulur; dağıtık ortamlar için merkezi bir store gerektirir.
 - WhatsApp sipariş akışı müşteriyi `wa.me` bağlantısına yönlendirir; sunucu tarafında sipariş/ödeme kaydı tutmaz.
 
-## Geliştirme Süreci ve Yapay Zekâ Kullanımı
-
-Bu proje, yapay zekâ destekli geliştirme araçlarından yararlanılarak geliştirilmiştir.
-
-- **Yapay zekâ desteği kullanılan alanlar:** İlk uygulama iskeletinin ve bileşenlerin oluşturulması, güvenlik açıklarının analizi ve giderilmesi, hata ayıklama, kod refactoring, otomatik testlerin (`tests/security.test.ts`, `tests/business.test.ts`) yazılması ve dokümantasyonun (`SECURITY.md`, `CHANGELOG.md`, `docs/FINAL_QA_REPORT.md`) hazırlanması.
-- **Proje kapsamı ve iş gereksinimleri:** B2B koli/birim fiyatlandırma, kategori ve vitrin yönetimi, GitHub Pages statik demo modu ile yerel JSON sunucu modunun birlikte desteklenmesi ve WhatsApp üzerinden sipariş talebi iletimi gibi temel gereksinimler proje hedefleri doğrultusunda şekillendirilmiştir.
-- **Doğrulama yöntemi:** Yapılan iyileştirmeler otomatik `tsc --noEmit`, `eslint`, `node --test` güvenlik/iş mantığı testleri, üretim ve statik export derlemeleri ile tarayıcı üzerinden gerçekleştirilen canlı kontrollerle doğrulanmıştır.
-- **Tamamlanmamış özellikler ve sınırlamalar:** Gerçek ödeme entegrasyonu, veritabanı tabanlı çoklu sunucu desteği ve sunucu tarafında kalıcı sipariş takibi bu sürümün kapsamında değildir.
